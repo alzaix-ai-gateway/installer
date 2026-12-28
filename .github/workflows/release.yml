@@ -1,0 +1,30 @@
+# Copied by comandos/instalador-publicar.sh to .github/workflows/release.yml of alzaix-ai-gateway/installer.
+# Creates the release as github-actions[bot]: stamps the version into install.sh and attaches it with its checksum.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, e.g. 0.9.0
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid version: $VERSION"; exit 1; }
+          mkdir -p out
+          gh api "repos/$GITHUB_REPOSITORY/contents/install.sh?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" > install.sh
+          grep -q '__VERSION__' install.sh || { echo "install.sh has no version placeholder"; exit 1; }
+          sed "s/__VERSION__/$VERSION/" install.sh > out/install.sh
+          (cd out && sha256sum install.sh > install.sh.sha256)
+          gh release create "v$VERSION" out/install.sh out/install.sh.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ALZAIX AI Gateway $VERSION" \
+            --notes "Install or upgrade: download install.sh and run bash install.sh. See the README for details."
