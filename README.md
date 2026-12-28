@@ -92,7 +92,7 @@ What is up to you:
 
 The console can sign people in with your identity provider (Microsoft Entra ID, Okta, Google, Keycloak and others that speak OpenID Connect), with profiles such as administrator, manager, audit and analytics. Requirements: the gateway behind HTTPS (see above), a public OIDC client with PKCE whose redirect URI is `https://<your address>/console/index.html`, and access tokens carrying your audience and a `tenant_id` claim with the `ALZAIX_TENANT_ID` value from `.env`.
 
-Turning SSO on also requires registering the first administrator's identity, so it is done with our help for now: write to [contato@alzaix.ai](mailto:contato@alzaix.ai) with your identity provider name. A guided setup in the console is on the way.
+Turning SSO on also requires registering the first administrator's identity, so it is done with our help for now: write to [contact@alzaix.ai](mailto:contact@alzaix.ai) with your identity provider name. A guided setup in the console is on the way.
 
 ## Custom settings
 
@@ -125,4 +125,4 @@ Nothing from your applications. Conversations, AI keys and data stay in your dat
 
 ## License and support
 
-Use of the images is subject to the terms of use at [alzaix.ai](https://alzaix.ai). Questions and support: [contato@alzaix.ai](mailto:contato@alzaix.ai).
+Use of the images is subject to the terms of use at [alzaix.ai](https://alzaix.ai). Questions and support: [contact@alzaix.ai](mailto:contact@alzaix.ai).
