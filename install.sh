@@ -75,11 +75,12 @@ if [ -f .env ]; then
 else
   say "Installing ALZAIX AI Gateway $VERSION in $DIR"
   ORG="${ALZAIX_ORG:-}"
-  if [ -z "$ORG" ]; then read -r -p "Your organization name: " ORG; fi
+  if [ -z "$ORG" ] && [ -t 0 ]; then read -r -p "Your organization name: " ORG; fi
   ORG="$(printf '%s' "$ORG" | tr -d '\n\r#"'"'"'$`\\' | cut -c1-120)"
   [ -n "$ORG" ] || ORG="My organization"
   LICENSE="${ALZAIX_LICENSE:-}"
-  if [ -z "$LICENSE" ]; then
+  # Asked only from a terminal and when ALZAIX_LICENSE is not set at all (ALZAIX_LICENSE="" = install without one).
+  if [ -z "${ALZAIX_LICENSE+set}" ] && [ -t 0 ]; then
     echo "Paste the license you received by e-mail (it starts with alzaix1.). No license yet? Start a free trial at https://alzaix.ai/#trial"
     read -r -p "License: " LICENSE
   fi
